@@ -1,0 +1,26 @@
+# Model weights (too large for GitHub, >100MB)
+*.pt
+
+# Training runs (generated output)
+runs/
+
+# Dataset files (too large / downloaded separately)
+dataset/
+yolo_dataset/
+
+# Uploaded/generated files from web app
+static/uploads/
+static/results/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+venv/
+.venv/
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,34 @@
+train: ../yolo_dataset/images/train
+val: ../yolo_dataset/images/val
+
+nc: 29
+names:
+  0: BUILDINGS
+  1: ACCIDENT_BOX
+  2: SHOP
+  3: PLOT
+  4: POTHOLE
+  5: WASTE
+  6: ELECTRIC BOX
+  7: WALL
+  8: UNDER PASS
+  9: PILLAR
+  10: BRIDGE
+  11: TRUCK
+  12: BUS
+  13: HT LINE
+  14: MOBILE TOWER
+  15: 2 WHEELER
+  16: 3 WHEELER
+  17: AUTO
+  18: CAR
+  19: OAB
+  20: Lane_Paint
+  21: ELECTRIC POLE
+  22: STREET LIGHT
+  23: SIGNAL BOARD
+  24: TRAFFIC SIGNAL
+  25: BUS STAND
+  26: TREE
+  27: PERSON
+  28: UNDEFINED OBJECT
