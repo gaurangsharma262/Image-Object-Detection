@@ -45,7 +45,7 @@ Invoke the training script. This script utilizes configuration from `data.yaml`.
 ```bash
 python train.py
 ```
-*Note: Your optimal model weights will be automatically evaluated and saved to `runs/detect/panorama_model/weights/best.pt`.*
+*Note: Your optimal model weights will be automatically evaluated and saved to `model.pt` (after being copied from runs/detect/train/weights/best.pt).*
 
 ### Step 5: Test / Perform Inference
 1. Create a `test_images/` folder manually in the root directory.

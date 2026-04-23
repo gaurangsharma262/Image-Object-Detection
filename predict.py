@@ -3,7 +3,7 @@ from ultralytics import YOLO
 
 def main():
     # Define model and test directory paths
-    model_path = 'runs/detect/train2/weights/best.pt'
+    model_path = 'model.pt'
     test_images_dir = 'test_images'
     
     # 1. Validation Checks

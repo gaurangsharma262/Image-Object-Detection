@@ -8,7 +8,7 @@ def main():
         return
 
     # 1.5 Check if pretrained model exists
-    pretrained_model = 'best.pt'
+    pretrained_model = 'model.pt'
     if not os.path.exists(pretrained_model):
         raise FileNotFoundError(f"Error: {pretrained_model} not found in the root directory. Please provide it before training.")
 
@@ -36,6 +36,10 @@ def main():
 
     print("\nTraining completed.")
     print("Best model weights are saved at: runs/detect/train/weights/best.pt")
+    # For consistency, you can copy it to the root as model.pt
+    import shutil
+    shutil.copy('runs/detect/train/weights/best.pt', 'model.pt')
+    print("Updated root model.pt with newly trained weights.")
 
 if __name__ == '__main__':
     main()

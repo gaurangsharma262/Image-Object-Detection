@@ -15,7 +15,7 @@ os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 os.makedirs(app.config['RESULTS_FOLDER'], exist_ok=True)
 
 # Load model once at startup
-MODEL_PATH = 'runs/detect/train2/weights/best.pt'
+MODEL_PATH = 'model.pt'
 print(f"Loading YOLO model from {MODEL_PATH}...")
 model = YOLO(MODEL_PATH)
 print("Model loaded successfully!")
