@@ -2,7 +2,7 @@
 title: Panorama Object Detection
 emoji: 🔍
 colorFrom: blue
-colorTo: cyan
+colorTo: indigo
 sdk: docker
 app_port: 7860
 pinned: true

@@ -6,7 +6,8 @@
     <title>Panorama Object Detection | AI-Powered Detection</title>
     <meta name="description" content="Upload panoramic images and detect objects using a custom-trained YOLOv11 model with 29 object classes.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after {
             margin: 0;
@@ -38,7 +39,7 @@
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
             background: var(--bg-primary);
             color: var(--text-primary);
             min-height: 100vh;
@@ -266,7 +267,7 @@
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s ease;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Poppins', sans-serif;
         }
 
         .btn-clear {
@@ -350,7 +351,7 @@
             font-weight: 700;
             cursor: pointer;
             transition: all 0.3s ease;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Poppins', sans-serif;
             letter-spacing: 0.3px;
             position: relative;
             overflow: hidden;
@@ -704,7 +705,7 @@
             font-weight: 700;
             cursor: pointer;
             transition: all 0.3s ease;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Poppins', sans-serif;
             letter-spacing: 0.3px;
             text-decoration: none;
         }
@@ -884,12 +885,52 @@
         const btnDetect = document.getElementById('btnDetect');
         const loadingOverlay = document.getElementById('loadingOverlay');
         const resultsSection = document.getElementById('resultsSection');
+        const btnDownload = document.getElementById('btnDownload');
 
         let selectedFile = null;
+        let currentDetectionData = null;
 
         // Confidence slider
         confSlider.addEventListener('input', () => {
             confValue.textContent = parseFloat(confSlider.value).toFixed(2);
+        });
+
+        // Trigger JSON download alongside the image when clicking download button
+        btnDownload.addEventListener('click', (e) => {
+            if (!currentDetectionData) return;
+            
+            // Create formatted JSON annotations
+            const annotations = {
+                filename: selectedFile ? selectedFile.name : 'panorama.jpg',
+                image_size: currentDetectionData.image_size,
+                total_objects: currentDetectionData.total_objects,
+                class_counts: currentDetectionData.class_counts,
+                detections: currentDetectionData.detections.map(det => ({
+                    class: det.class,
+                    confidence: det.confidence,
+                    bbox: det.bbox
+                }))
+            };
+            
+            const jsonStr = JSON.stringify(annotations, null, 2);
+            const blob = new Blob([jsonStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            
+            // Determine file name
+            const originalName = selectedFile ? selectedFile.name : 'panorama.jpg';
+            const lastDot = originalName.lastIndexOf('.');
+            const baseName = lastDot !== -1 ? originalName.substring(0, lastDot) : originalName;
+            
+            const jsonLink = document.createElement('a');
+            jsonLink.href = url;
+            jsonLink.download = 'detected_' + baseName + '_annotations.json';
+            
+            document.body.appendChild(jsonLink);
+            jsonLink.click();
+            document.body.removeChild(jsonLink);
+            
+            // Cleanup URL
+            setTimeout(() => URL.revokeObjectURL(url), 100);
         });
 
         // Upload zone click
@@ -981,13 +1022,14 @@
         }
 
         function displayResults(data) {
+            currentDetectionData = data;
+            
             // Images
             document.getElementById('originalResult').src = data.original_image;
             document.getElementById('detectedResult').src = data.result_image + '?t=' + Date.now();
             document.getElementById('totalCount').textContent = data.total_objects;
 
             // Download button
-            const btnDownload = document.getElementById('btnDownload');
             btnDownload.href = data.result_image;
             btnDownload.download = 'detected_' + (selectedFile ? selectedFile.name : 'panorama.jpg');
 
