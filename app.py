@@ -37,6 +37,26 @@ CLASS_COLORS = {
 
 @app.route('/')
 def index():
+    dist_index = os.path.join('frontend', 'dist', 'index.html')
+    if os.path.exists(dist_index):
+        return send_from_directory(os.path.join('frontend', 'dist'), 'index.html')
+    return render_template('index.html')
+
+
+@app.route('/assets/<path:path>')
+def serve_assets(path):
+    return send_from_directory(os.path.join('frontend', 'dist', 'assets'), path)
+
+
+@app.route('/<path:path>')
+def serve_root_files(path):
+    dist_path = os.path.join('frontend', 'dist', path)
+    if os.path.exists(dist_path):
+        return send_from_directory(os.path.join('frontend', 'dist'), path)
+    
+    dist_index = os.path.join('frontend', 'dist', 'index.html')
+    if os.path.exists(dist_index):
+        return send_from_directory(os.path.join('frontend', 'dist'), 'index.html')
     return render_template('index.html')
 
 
